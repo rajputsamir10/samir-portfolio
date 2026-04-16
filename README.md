@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Samir Singh Portfolio
 
-## Getting Started
+Portfolio website built with Next.js, TypeScript, Tailwind CSS, Framer Motion, and GSAP.
 
-First, run the development server:
+Theme direction: Discipline Meets Innovation.
+
+Primary palette:
+- Green: #3F5A34
+- Black: #0D0F0D
+- Brown: #7A4C2C
+
+## Tech stack
+
+- Next.js App Router
+- TypeScript strict mode
+- Tailwind CSS
+- Framer Motion
+- GSAP ScrollTrigger
+- React Icons
+- Three.js stack (prepared for future beret.glb integration)
+
+## Quick start
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Add environment values:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Add required image assets:
+
+- public/assets/beret.png
+- public/assets/profile.jpg (optional)
+- public/assets/projects/* (optional)
+
+4. Start development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Build and verify:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+app/
+	layout.tsx
+	page.tsx
+	globals.css
+components/
+	Navbar.tsx
+	Hero.tsx
+	About.tsx
+	NCCJourney.tsx
+	Experience.tsx
+	Leadership.tsx
+	Skills.tsx
+	Projects.tsx
+	Achievements.tsx
+	Contact.tsx
+	Footer.tsx
+	beret/
+		BeretScene.tsx
+		BeretImage.tsx
+		Beret3D.tsx
+hooks/
+	useScrollProgress.ts
+	useMouseParallax.ts
+	useInView.ts
+lib/
+	animations.ts
+	scrollAnimations.ts
+	siteData.ts
+	utils.ts
+types/
+	index.ts
+public/
+	assets/
+	models/
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Beret animation system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Current implementation: image-based animated beret at public/assets/beret.png
+- Scroll behavior:
+	- Moves down the page
+	- Rotates continuously
+	- Scales at key progress points
+	- Adds subtle mouse parallax
+- Section transitions: GSAP ScrollTrigger hooks in lib/scrollAnimations.ts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future 3D upgrade
 
-## Deploy on Vercel
+1. Place beret.glb in public/models/
+2. Implement canvas scene in components/beret/Beret3D.tsx
+3. Switch scene usage in components/beret/BeretScene.tsx
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use the deployment runbook in DEPLOYMENT.md.
+
+For Vercel:
+
+```bash
+npx vercel deploy --prod
+```

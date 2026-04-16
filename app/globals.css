@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-black: #0d0f0d;
+  --brand-green: #3f5a34;
+  --brand-brown: #7a4c2c;
+  --brand-sand: #d8c3a6;
+  --brand-muted: #afb2aa;
+  --background: #0d0f0d;
+  --foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-black: var(--brand-black);
+  --color-brand-green: var(--brand-green);
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-sand: var(--brand-sand);
+  --color-brand-muted: var(--brand-muted);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(63, 90, 52, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 0%, rgba(122, 76, 44, 0.2), transparent 22%),
+    linear-gradient(140deg, #0a0c0a 0%, #121612 55%, #170f0b 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  min-height: 100%;
+}
+
+* {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.section-kicker {
+  display: inline-flex;
+  border-radius: 9999px;
+  border: 1px solid rgba(122, 76, 44, 0.65);
+  background: rgba(122, 76, 44, 0.14);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-sand);
+}
+
+.section-title {
+  margin-top: 0.75rem;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.75rem, 2.4vw, 3rem);
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.section-body {
+  max-width: 64ch;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--brand-muted);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
